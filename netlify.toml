@@ -1,0 +1,12 @@
+[build]
+  publish = "site"
+  functions = "netlify/functions"
+
+[functions]
+  node_bundler = "esbuild"
+
+# IMAP_HOST / SMTP_HOST are public server names (e.g. imap.gmail.com), not secrets.
+# They appear in SETUP.md and nodemailer's provider list, so skip them in secrets scanning.
+# Passwords and other keys are still scanned.
+[build.environment]
+  SECRETS_SCAN_OMIT_KEYS = "IMAP_HOST,SMTP_HOST"

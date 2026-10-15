@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0E1A45">
+<title>Weekday classes | The King's Academy</title>
+<meta name="description" content="Live weekday evening classes for the Faculty of Social Sciences. Every Monday, Wednesday, Friday and Sunday, 7:30 PM to 9:30 PM.">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="icon" href="assets/icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="assets/icons/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="weekday">
+
+<div class="top">
+  <header class="site-head">
+    <div class="wrap">
+      <a class="brand" href="index.html"><img src="assets/logo.svg" alt=""><span data-fill="name">The King's Academy</span></a>
+      <nav aria-label="Main">
+        <a href="weekday.html" aria-current="page">Weekday</a>
+        <a class="pill" href="sunday.html">Sunday</a>
+        <a href="notes.html">Notes</a>
+      </nav>
+    </div>
+  </header>
+  <div class="hero">
+    <div class="wrap">
+      <h1>Weekday classes.</h1>
+      <p class="lead">A tutorial for the <span data-fill="faculty">Faculty of Social Sciences</span>. Live, online, in the evenings.</p>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <section>
+      <div class="split">
+        <div>
+          <p class="price"><span data-fill="weekdayPrice">₦16,000</span><small>a month</small></p>
+          <dl class="facts">
+            <dt>Open to</dt><dd data-fill="faculty">Faculty of Social Sciences</dd>
+            <dt>Days</dt><dd>Monday, Wednesday, Friday and Sunday</dd>
+            <dt>Time</dt><dd data-fill="weekdayTime">7:30 PM to 9:30 PM</dd>
+            <dt>Each class</dt><dd>2 hours, live in the WhatsApp class group</dd>
+            <dt>Each month</dt><dd>16 sessions, 32 hours</dd>
+          </dl>
+          <ul class="marks">
+            <li>Summary notes for every topic, free. <a href="notes.html">Browse the notes</a></li>
+            <li>Optional past questions pack. Questions are simplified, and each one shows how often it appears and in what form. Printing is included in the price.</li>
+          </ul>
+        </div>
+
+        <div class="panel" id="book">
+          <h2>Book and pay</h2>
+
+          <div id="stageDetails">
+            <p class="muted">Enter your details, then pay. Your booking form, WhatsApp class group link and Jitsi Meet backup link appear here the moment your payment is confirmed.</p>
+            <form id="detailsForm" novalidate>
+              <label for="fName">Full name</label>
+              <input id="fName" autocomplete="name" aria-describedby="eName">
+              <span class="err" id="eName" role="alert"></span>
+              <label for="fEmail">Email <span class="hint">Your payment receipt is sent here.</span></label>
+              <input id="fEmail" type="email" autocomplete="email" aria-describedby="eEmail">
+              <span class="err" id="eEmail" role="alert"></span>
+              <label for="fPhone">Phone number</label>
+              <input id="fPhone" type="tel" inputmode="tel" autocomplete="tel" aria-describedby="ePhone">
+              <span class="err" id="ePhone" role="alert"></span>
+              <button class="btn block" type="button" id="detailsBtn">Continue to payment</button>
+              <p class="msg" id="detailsMsg" role="status"></p>
+            </form>
+          </div>
+
+          <div id="stagePay" hidden>
+            <dl class="sum">
+              <dt>Class</dt><dd>Weekday classes, 1 month</dd>
+              <dt>Amount</dt><dd data-fill="weekdayPrice">₦16,000</dd>
+              <dt>Name</dt><dd id="sumName"></dd>
+              <dt>Email</dt><dd id="sumEmail"></dd>
+            </dl>
+            <div id="transferPanel">
+              <h3 style="margin-top:6px">Pay by bank transfer</h3>
+              <dl class="sum">
+                <dt>Bank</dt><dd id="bankName"></dd>
+                <dt>Account number</dt><dd class="acct" id="bankNumber"></dd>
+                <dt>Account name</dt><dd id="bankAcctName"></dd>
+                <dt>Amount</dt><dd data-fill="weekdayPrice">₦16,000</dd>
+              </dl>
+              <button class="btn small ghost" type="button" id="copyAcct">Copy account number</button>
+              <span class="fine" id="copyMsg" role="status" style="margin-left:8px"></span>
+              <p class="fine" style="margin-top:12px">Send exactly the amount above. Then enter the transaction ID (also called the session ID) from your bank receipt and the name on the transfer. We check it against our bank alerts.</p>
+              <p class="fine" id="previewHint" hidden>Preview: type DUP123456, LOW123456 or NF1234567 to see the error messages. Anything else succeeds.</p>
+              <label for="tTxn">Transaction ID</label>
+              <input id="tTxn" autocomplete="off" aria-describedby="eTxn">
+              <span class="err" id="eTxn" role="alert"></span>
+              <label for="tSender">Name on the transfer</label>
+              <input id="tSender" autocomplete="off" aria-describedby="eSender">
+              <span class="err" id="eSender" role="alert"></span>
+              <button class="btn block" type="button" id="verifyBtn">Verify my payment</button>
+              <p class="msg" id="verifyMsg" role="status"></p>
+            </div>
+            <button class="btn ghost block" type="button" id="backBtn" style="margin-top:8px">Change my details</button>
+          </div>
+
+          <div id="stageDone" hidden>
+            <div id="doneOk" class="okbox">
+              <h3 id="doneTitle" style="margin-bottom:6px"></h3>
+              <p id="doneText" style="margin:0"></p>
+            </div>
+            <p class="fine" style="margin-top:14px">Your payment reference</p>
+            <p class="ref" id="refText"></p>
+            <p class="fine" id="emailNote" hidden></p>
+            <div id="redirectBox" class="note" hidden>
+              <p style="margin:0 0 10px"><strong>Taking you to the class WhatsApp group in <span id="redirectSecs">5</span> seconds.</strong></p>
+              <button type="button" class="btn ghost small" id="cancelRedirect">Fill in the form first</button>
+            </div>
+            <div id="doneLinks" class="linkstack" hidden>
+              <a class="btn block" id="formLink" href="#" target="_blank" rel="noopener" hidden>Open the form in a new tab</a>
+              <a class="btn block" id="waLink" href="#" target="_blank" rel="noopener" hidden>Join the class on WhatsApp</a>
+              <a class="btn block ghost" id="jitsiLink" href="#" target="_blank" rel="noopener" hidden>Jitsi Meet backup link</a>
+              <p class="fine" id="jitsiNote" style="margin:0" hidden>Use the Jitsi Meet link only if the WhatsApp group is too crowded.</p>
+              <p class="fine" style="margin:0">Class time: <span data-fill="weekdayTime">7:30 PM to 9:30 PM</span>.</p>
+            </div>
+            <div id="formEmbed" hidden>
+              <p class="fine" style="margin:18px 0 6px">Fill in the form below to finish. It takes about 2 minutes. If it does not load, use the button above.</p>
+              <iframe id="formFrame" class="formframe" title="Booking form" loading="lazy">Loading…</iframe>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="assets/logo.svg" alt=""><span data-fill="name">The King's Academy</span></a>
+    <a data-wagroup href="#" target="_blank" rel="noopener" hidden>WhatsApp group</a>
+    <a href="#" data-contact hidden></a>
+  </div>
+</footer>
+
+<script src="assets/config.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
